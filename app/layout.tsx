@@ -9,6 +9,7 @@ import LiveNotification from "@/components/ui/live-notification";
 import WhatsAppFloat from "@/components/ui/whatsapp-float";
 
 import { defaultMetadata } from "@/lib/seo";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,18 +33,24 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-screen bg-background text-foreground">
-        <Navbar />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+        >
+          <Navbar />
 
-        <main className="relative flex-1">
-          {children}
-        </main>
+          <main className="relative flex-1">
+            {children}
+          </main>
 
-        <WhatsAppFloat />
-        <Footer />
-        <LiveNotification />
+          <WhatsAppFloat />
+          <Footer />
+          <LiveNotification />
+        </ThemeProvider>
       </body>
     </html>
   );

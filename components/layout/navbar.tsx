@@ -7,6 +7,7 @@ import clsx from "clsx";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import Image from "next/image";
+import { useTheme } from "next-themes";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -22,8 +23,15 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [dark, setDark] = useState(true);
+  const [mounted, setMounted] = useState(false);
+
   const pathname = usePathname();
+  const { theme, setTheme } = useTheme();
+
+  /* Prevent hydration mismatch */
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   /* Scroll */
   useEffect(() => {
@@ -39,20 +47,16 @@ export default function Navbar() {
     };
 
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  /* Detect theme */
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
+  /* Theme Toggle */
   const toggleDark = () => {
-    const html = document.documentElement;
-    const nextDark = !html.classList.contains("dark");
-    html.classList.toggle("dark", nextDark);
-    setDark(nextDark);
+    setTheme(theme === "dark" ? "light" : "dark");
   };
+
+  if (!mounted) return null;
 
   return (
     <>
@@ -85,6 +89,7 @@ export default function Navbar() {
                   src="/logo.png"
                   alt="Webtila Logo"
                   fill
+                  sizes="40px"
                   className="object-cover transition duration-500 group-hover:scale-110"
                   priority
                 />
@@ -140,8 +145,9 @@ export default function Navbar() {
               <button
                 onClick={toggleDark}
                 className="p-2 rounded-lg border border-border bg-muted/40 hover:bg-muted transition"
+                aria-label="Toggle theme"
               >
-                {dark ? (
+                {theme === "dark" ? (
                   <Sun className="w-4 h-4 text-yellow-400" />
                 ) : (
                   <Moon className="w-4 h-4" />

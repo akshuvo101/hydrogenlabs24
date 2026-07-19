@@ -29,7 +29,6 @@ const siteConfig = {
     "Tailwind CSS",
     "TypeScript",
     "Stripe",
-    "MongoDB",
   ],
 };
 
