@@ -1,36 +1,213 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Webtila
 
-## Getting Started
+**Premium Web Templates • UI Kits • Full-Stack Web Solutions**
 
-First, run the development server:
+Build faster. Launch smarter. Grow confidently.
+
+
+## 🌐 About Webtila
+
+**Webtila** is a modern digital studio focused on building high-quality web experiences for businesses, startups, agencies, and developers.
+
+We create premium website templates, UI kits, landing pages, and custom full-stack web applications that combine beautiful design with high performance.
+
+Whether you're launching a startup, growing your business, or looking for ready-to-use digital products, Webtila provides reliable solutions that save time and deliver results.
+
+
+## ✨ Features
+
+- 🎨 Premium & Modern UI Design
+- ⚡ Fast Performance
+- 📱 Fully Responsive Layout
+- 🌙 Light & Dark Mode Support
+- 🔍 SEO Friendly
+- 🛒 Digital Product Marketplace
+- 💳 Secure Payment Integration
+- 🚀 Optimized for Production
+- 🧩 Clean & Reusable Components
+- 📦 Easy Customization
+- 🔒 Best Coding Practices
+
+
+## 🛍 Digital Products
+
+Webtila offers premium digital assets including:
+
+- 🍽 Restaurant Website Templates
+- 🛒 E-commerce Templates
+- 💼 Business Website Templates
+- 🚀 SaaS Landing Pages
+- 👨‍💻 Portfolio Templates
+- 🏥 Healthcare Templates
+- 🎨 UI Kits
+- 📊 Admin Dashboards
+- 📱 Responsive Landing Pages
+
+
+## 💼 Services
+
+Webtila provides professional web development services:
+
+- Custom Website Development
+- Full-Stack Web Applications
+- UI/UX Design
+- Website Redesign
+- Landing Page Design
+- E-commerce Development
+- API Integration
+- Performance Optimization
+- Website Maintenance
+- Deployment & Hosting Support
+
+
+## 🛠 Tech Stack
+
+### Frontend
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+
+### Backend
+
+- Node.js
+- Express.js
+- MongoDB
+- Stripe
+
+### Deployment
+
+- Vercel
+- GitHub
+
+---
+
+## 📂 Project Structure
+
+```text
+app/
+components/
+lib/
+public/
+hooks/
+styles/
+types/
+```
+
+---
+
+## 🚀 Getting Started
+
+Clone the repository
+
+```bash
+git clone https://github.com/akshuvo101/webtila.git
+```
+
+Go to the project
+
+```bash
+cd webtila
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## 📸 Current Pages
 
-To learn more about Next.js, take a look at the following resources:
+- Home
+- Shop
+- Product Details
+- Portfolio
+- Case Study
+- Services
+- About
+- Contact
+- FAQ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎯 Why Choose Webtila?
 
-## Deploy on Vercel
+- Modern Design Philosophy
+- Premium User Experience
+- Mobile-First Development
+- High Performance
+- SEO Optimized
+- Scalable Architecture
+- Easy Customization
+- Production Ready
+- Clean Codebase
+- Developer Friendly
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📈 Roadmap
+
+Upcoming improvements:
+
+- Authentication
+- User Dashboard
+- Order History
+- Download Center
+- License Management
+- Product Search
+- Categories & Filters
+- Wishlist
+- Reviews & Ratings
+- Coupon System
+- Blog
+- Documentation
+- Multi-language Support
+
+
+## 🤝 Contributing
+
+Contributions are welcome.
+
+If you'd like to improve Webtila, feel free to fork the repository, create a new branch, and submit a Pull Request.
+
+
+## 📬 Contact
+
+**Company:** Webtila
+
+**GitHub**
+https://github.com/akshuvo101
+
+**Portfolio**
+Coming Soon
+
+**Marketplace**
+Coming Soon
+
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+
+## ❤️ Support
+
+If you find this project useful, consider giving it a ⭐ on GitHub.
+
+It helps support the project and motivates future development.
+
+
+**Made with ❤️ by Webtila**
