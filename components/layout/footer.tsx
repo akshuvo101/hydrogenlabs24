@@ -100,7 +100,7 @@ export default function Footer() {
             <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border border-border bg-muted/40 backdrop-blur flex items-center justify-center shadow-lg group-hover:scale-105 transition duration-300">
 
               <Image
-                src="/logo.png"
+                src="/webtila-logo-4.webp"
                 alt="Webtila Logo"
                 fill
                 className="object-cover"
@@ -137,10 +137,11 @@ export default function Footer() {
 
           {/* WhatsApp */}
           <button
+            type="button"
             onClick={handleWhatsApp}
-            className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-500 hover:bg-green-600 text-white text-sm transition shadow-lg hover:scale-105"
+            className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-700 hover:bg-green-800 text-white text-sm transition shadow-lg hover:scale-105"
           >
-            <FaWhatsapp />
+            <FaWhatsapp aria-hidden="true" />
             WhatsApp Me
           </button>
         </div>
@@ -191,36 +192,31 @@ export default function Footer() {
 
           <div className="flex items-center justify-center md:justify-start gap-4 flex-wrap">
 
-            
-            {/* <Link
-              href="#"
-              className="group p-3 rounded-xl border border-border bg-muted/40 hover:bg-blue-500/10 hover:border-blue-500/30 transition duration-300"
-            >
-              <FaFacebookF className="w-5 h-5 text-muted-foreground group-hover:text-blue-500 transition" />
-            </Link>
-
-            
-            <Link
-              href="#"
-              className="group p-3 rounded-xl border border-border bg-muted/40 hover:bg-blue-500/10 hover:border-blue-500/30 transition duration-300"
-            >
-              <LiaLinkedin className="w-5 h-5 text-muted-foreground group-hover:text-blue-400 transition" />
-            </Link> */}
-
             {/* GitHub */}
             <Link
               href="https://github.com/akshuvo101"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Webtila on GitHub"
               className="group p-3 rounded-xl border border-border bg-muted/40 hover:bg-white/10 hover:border-white/20 transition duration-300"
             >
-              <FaGithub className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition" />
+              <FaGithub
+                aria-hidden="true"
+                className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition"
+              />
             </Link>
 
             {/* WhatsApp */}
             <button
+              type="button"
               onClick={handleWhatsApp}
+              aria-label="Contact us on WhatsApp"
               className="group p-3 rounded-xl border border-border bg-muted/40 hover:bg-green-500/10 hover:border-green-500/30 transition duration-300"
             >
-              <FaWhatsapp className="w-5 h-5 text-muted-foreground group-hover:text-green-500 transition" />
+              <FaWhatsapp
+                aria-hidden="true"
+                className="w-5 h-5 text-muted-foreground group-hover:text-green-500 transition"
+              />
             </button>
 
           </div>

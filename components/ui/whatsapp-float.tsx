@@ -15,10 +15,12 @@ export default function WhatsAppFloat() {
 
   return (
     <button
+      type="button"
       onClick={openWhatsApp}
-      className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-xl transition"
+      aria-label="Contact us on WhatsApp"
+      className="fixed bottom-6 right-6 z-50 bg-green-700 hover:bg-green-800 text-white p-4 rounded-full shadow-xl transition"
     >
-      <MessageCircle className="w-6 h-6" />
+      <MessageCircle className="w-6 h-6" aria-hidden="true" />
     </button>
   );
 }

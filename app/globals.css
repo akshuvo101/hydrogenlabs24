@@ -30,3 +30,122 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ==========================================
+   Hero Background Animations
+========================================== */
+
+@keyframes heroGlowOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(60px, -40px, 0) scale(1.15);
+  }
+}
+
+@keyframes heroGlowTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-60px, 50px, 0) scale(1.12);
+  }
+}
+
+@keyframes heroGlowThree {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: translateX(-50%) scale(1.08) rotate(8deg);
+  }
+}
+
+.animate-hero-glow-1 {
+  animation: heroGlowOne 18s ease-in-out infinite;
+}
+
+.animate-hero-glow-2 {
+  animation: heroGlowTwo 20s ease-in-out infinite;
+}
+
+.animate-hero-glow-3 {
+  animation: heroGlowThree 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-glow-1,
+  .animate-hero-glow-2,
+  .animate-hero-glow-3 {
+    animation: none;
+  }
+}
+
+
+@keyframes heroDeviceEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-device-enter {
+  animation: heroDeviceEnter 0.55s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-device-enter {
+    animation: none;
+  }
+}
+
+
+/* ==========================================
+   Floating Cards Animation
+========================================== */
+
+@keyframes floatingCard {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-card-float {
+  animation: floatingCard 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-card-delay-1 {
+  animation-delay: 0s;
+}
+
+.animate-card-delay-2 {
+  animation-delay: 0.8s;
+}
+
+.animate-card-delay-3 {
+  animation-delay: 1.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-float {
+    animation: none;
+  }
+}

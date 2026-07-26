@@ -9,7 +9,7 @@ import { GiThunderBlade } from "react-icons/gi";
 const projects = [
   {
     title: "Modern E-Commerce",
-    image: "/e-commerce.png",
+    image: "/e-commerce.webp",
     description:
       "Full-featured e-commerce platform with high conversion UX and blazing fast performance.",
     tech: ["Next.js", "Stripe", "Tailwind"],
@@ -21,7 +21,7 @@ const projects = [
   },
   {
     title: "3D Solar System Simulation",
-    image: "/solar-system.png",
+    image: "/solar-system.webp",
     description:
       "A visually engaging 3D solar system simulator that showcases planetary orbits, rotations, and realistic space interactions in real time.",
     tech: ["Next.js", "Three.js", "TypeScript"],
@@ -33,7 +33,7 @@ const projects = [
   },
   {
     title: "LimArt's Craftilla",
-    image: "/limarts-craftilla.png",
+    image: "/limarts-craftilla.webp",
     description:
       "A modern handcrafted products marketplace featuring elegant product showcases, seamless navigation, responsive design, and an engaging shopping experience for artisan creations.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
@@ -105,6 +105,9 @@ export default function Portfolio() {
 
                   <Link
                     href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View live demo of ${project.title}`}
                     className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium"
                   >
                     Live Demo
@@ -155,9 +158,12 @@ export default function Portfolio() {
 
                   <Link
                     href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View live site for ${project.title}`}
                     className="flex items-center gap-2 text-sm text-primary hover:underline"
                   >
-                    <ExternalLink className="w-4 h-4" />
+                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
                     Live
                   </Link>
 

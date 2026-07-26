@@ -5,11 +5,11 @@ import "./globals.css";
 
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-import LiveNotification from "@/components/ui/live-notification";
-import WhatsAppFloat from "@/components/ui/whatsapp-float";
+import DeferredWidgets from "@/components/layout/deferred-widgets";
 
 import { defaultMetadata } from "@/lib/seo";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { FramerLazy } from "@/components/providers/framer-lazy";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,15 +41,16 @@ export default function RootLayout({
           defaultTheme="dark"
           enableSystem={false}
         >
-          <Navbar />
+          <FramerLazy>
+            <Navbar />
 
-          <main className="relative flex-1">
-            {children}
-          </main>
+            <main className="relative flex-1">
+              {children}
+            </main>
 
-          <WhatsAppFloat />
-          <Footer />
-          <LiveNotification />
+            <Footer />
+            <DeferredWidgets />
+          </FramerLazy>
         </ThemeProvider>
       </body>
     </html>

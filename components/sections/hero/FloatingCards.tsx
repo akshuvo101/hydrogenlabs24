@@ -1,169 +1,95 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  Rocket,
-  ShieldCheck,
-  Zap,
-  Globe,
-  Layers3,
-  Code2,
-} from "lucide-react";
+import { Gauge, Globe, Smartphone } from "lucide-react";
 
 const cards = [
   {
-    icon: Rocket,
     title: "Fast Performance",
-    color: "from-blue-500 to-cyan-500",
-    position: "top-8 -left-8",
+    description: "Lightning-fast loading",
+    icon: Gauge,
+    color: "from-cyan-500 to-blue-500",
+    className: "left-0 top-12 -translate-x-16 xl:-translate-x-32",
+    animation: "animate-card-delay-1",
   },
   {
-    icon: ShieldCheck,
-    title: "Secure APIs",
-    color: "from-emerald-500 to-green-500",
-    position: "top-12 -right-10",
-  },
-  {
+    title: "SEO Optimized",
+    description: "Search engine ready",
     icon: Globe,
-    title: "SEO Ready",
-    color: "from-purple-500 to-pink-500",
-    position: "bottom-10 -left-10",
+    color: "from-violet-500 to-fuchsia-500",
+    className: "right-0 top-16 translate-x-16 xl:translate-x-32",
+    animation: "animate-card-delay-2",
   },
   {
-    icon: Layers3,
-    title: "Premium UI",
-    color: "from-orange-500 to-yellow-500",
-    position: "bottom-0 right-0",
+    title: "Fully Responsive",
+    description: "Desktop • Tablet • Mobile",
+    icon: Smartphone,
+    color: "from-blue-500 to-indigo-500",
+    className: "-bottom-8 left-1/2 -translate-x-1/2",
+    animation: "animate-card-delay-3",
   },
 ];
 
 export default function FloatingCards() {
   return (
     <>
-      {cards.map((card, index) => {
+      {cards.map((card) => {
         const Icon = card.icon;
 
         return (
-          <motion.div
-            key={index}
-            initial={{
-              opacity: 0,
-              y: 30,
-              scale: 0.9,
-            }}
-            animate={{
-              opacity: 1,
-              y: [0, -10, 0],
-              scale: 1,
-            }}
-            transition={{
-              opacity: {
-                duration: 0.6,
-                delay: index * 0.2,
-              },
-              y: {
-                duration: 4 + index,
-                repeat: Infinity,
-                ease: "easeInOut",
-              },
-            }}
+          <div
+            key={card.title}
             className={`
               absolute
-              ${card.position}
+              ${card.className}
+              ${card.animation}
+              animate-card-float
               hidden
               lg:flex
               items-center
               gap-3
-              px-5
-              py-3
-              rounded-2xl
+              rounded-xl
               border
-              border-white/15
-              bg-white/10
-              dark:bg-white/5
-              backdrop-blur-xl
-              shadow-2xl
+              border-white/10
+              bg-background/65
+              px-2
+              py-2
+              shadow-xl
+              backdrop-blur-md
               z-30
+              will-change-transform
             `}
           >
+            {/* Icon */}
             <div
-              className={`w-11 h-11 rounded-xl bg-gradient-to-r ${card.color} flex items-center justify-center shadow-lg`}
+              className={`
+                flex
+                h-5
+                w-5
+                items-center
+                justify-center
+                rounded-lg
+                bg-gradient-to-r
+                ${card.color}
+                text-white
+                shadow-sm
+              `}
             >
-              <Icon className="w-5 h-5 text-white" />
+              <Icon size={18} />
             </div>
 
+            {/* Content */}
             <div>
-              <p className="font-semibold text-sm">
+              <p className="text-[13px] font-semibold leading-tight text-foreground">
                 {card.title}
               </p>
 
-              <p className="text-xs text-muted-foreground">
-                Production Ready
+              <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                {card.description}
               </p>
             </div>
-          </motion.div>
+          </div>
         );
       })}
-
-      {/* Center Floating Badge */}
-
-      <motion.div
-        initial={{
-          opacity: 0,
-          scale: 0.8,
-        }}
-        animate={{
-          opacity: 1,
-          scale: [1, 1.06, 1],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-        }}
-        className="
-          absolute
-          left-1/2
-          -translate-x-1/2
-          -bottom-10
-          hidden
-          lg:flex
-          items-center
-          gap-3
-          px-6
-          py-4
-          rounded-2xl
-          border
-          border-white/15
-          bg-background/80
-          backdrop-blur-2xl
-          shadow-2xl
-          z-40
-        "
-      >
-        <div className="flex -space-x-2">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center">
-            <Code2 className="w-5 h-5 text-white" />
-          </div>
-
-          <div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
-            <Zap className="w-5 h-5 text-white" />
-          </div>
-
-          <div className="w-10 h-10 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center">
-            <Rocket className="w-5 h-5 text-white" />
-          </div>
-        </div>
-
-        <div>
-          <p className="font-semibold">
-            Modern Full-Stack Solutions
-          </p>
-
-          <p className="text-xs text-muted-foreground">
-            Next.js • Node.js • MongoDB • Supabase
-          </p>
-        </div>
-      </motion.div>
     </>
   );
 }

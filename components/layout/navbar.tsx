@@ -56,7 +56,23 @@ export default function Navbar() {
     setTheme(theme === "dark" ? "light" : "dark");
   };
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return (
+      <header className="fixed top-0 left-0 w-full z-50 px-3 md:px-6 py-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-border bg-background/60 px-6 py-3 backdrop-blur-md">
+          <Link href="/" className="flex items-center gap-3">
+            <div className="relative h-10 w-10 overflow-hidden rounded-xl border border-border bg-white/70 dark:bg-white/5" />
+            <div className="flex flex-col leading-none">
+              <span className="text-lg font-bold text-primary">Webtila</span>
+              <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                Modern Web & Digital Solutions
+              </span>
+            </div>
+          </Link>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <>
@@ -86,7 +102,7 @@ export default function Navbar() {
               {/* Logo Image */}
               <div className="relative w-10 h-10 overflow-hidden rounded-xl border border-border bg-white/70 dark:bg-white/5 backdrop-blur-md shadow-lg">
                 <Image
-                  src="/logo.png"
+                  src="/webtila-logo-4.webp"
                   alt="Webtila Logo"
                   fill
                   sizes="40px"
@@ -171,7 +187,10 @@ export default function Navbar() {
 
               {/* 🔥 Premium Mobile Toggle */}
               <button
+                type="button"
                 onClick={() => setOpen(!open)}
+                aria-label={open ? "Close menu" : "Open menu"}
+                aria-expanded={open}
                 className="md:hidden p-2 rounded-lg border border-border bg-muted/40 hover:bg-muted transition"
               >
                 <motion.div

@@ -1,8 +1,5 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
 
 export default function CTA() {
   return (
@@ -13,16 +10,12 @@ export default function CTA() {
 
       <div className="max-w-4xl mx-auto px-6 text-center">
 
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-5xl font-bold"
-        >
+        <h2 className="text-4xl md:text-5xl font-bold">
           Ready to Build Your
           <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
             {" "}Next Project?
           </span>
-        </motion.h2>
+        </h2>
 
         <p className="mt-6 text-muted-foreground">
           Let’s turn your idea into a powerful digital product. I’ll help you

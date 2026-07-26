@@ -36,10 +36,13 @@ export default function About() {
           {/* Image */}
           <div className="relative overflow-hidden rounded-3xl border border-border bg-muted/30 backdrop-blur-xl shadow-xl">
             <Image
-              src="/about.jpg"
+              src="/about.webp"
               alt="About Webtila"
               width={700}
               height={550}
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={80}
               className="object-cover w-full h-full transition duration-500 hover:scale-105"
             />
           </div>

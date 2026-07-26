@@ -15,7 +15,7 @@ const products = [
   {
     title: "Restaurant Website Template",
     price: 29,
-    image: "/restaurant-site.png",
+    image: "/restaurant-site.webp",
     slug: "restaurant-template",
     badge: "🔥 Popular",
     preview: "https://restaurant-site-red.vercel.app",
@@ -23,7 +23,7 @@ const products = [
   {
     title: "E-commerce Template",
     price: 49,
-    image: "/e-commerce.png",
+    image: "/e-commerce.webp",
     slug: "ecommerce-template",
     badge: "🚀 Best Seller",
     preview: "https://e-commerce-site-khaki-two.vercel.app",
@@ -31,7 +31,7 @@ const products = [
   {
     title: "Smart HealthHub Template",
     price: 19,
-    image: "/smart-health-hub.png",
+    image: "/smart-health-hub.webp",
     slug: "smart-healthhub-template",
     badge: "✨ New",
     preview: "https://smart-health-hub-woad.vercel.app",

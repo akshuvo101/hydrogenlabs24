@@ -8,21 +8,21 @@ const testimonials = [
   {
     name: "John Smith",
     role: "CEO, StartupX",
-    image: "/user1.jpg",
+    image: "/user1.webp",
     review:
       "Shuvo delivered an outstanding website. The performance and design exceeded our expectations.",
   },
   {
     name: "Sarah Johnson",
     role: "Founder, Brandify",
-    image: "/user2.jpg",
+    image: "/user2.webp",
     review:
       "Very professional and fast delivery. Highly recommended for modern web applications.",
   },
   {
     name: "Michael Lee",
     role: "Product Manager",
-    image: "/user3.jpg",
+    image: "/user3.webp",
     review:
       "Amazing experience! The UI/UX quality is top-notch and everything works flawlessly.",
   },
