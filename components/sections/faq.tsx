@@ -1,8 +1,10 @@
+
 "use client";
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import clsx from "clsx";
+import { AnimatePresence, motion } from "framer-motion";
 
 const faqs = [
   {
@@ -30,17 +32,17 @@ const faqs = [
     a: "Yes. We offer ongoing maintenance, updates, bug fixes, and technical support depending on the service or product purchased.",
   },
   {
-  q: "What technologies do you use?",
-  a: "Our products and services are built using modern technologies such as React, Next.js, TypeScript, Tailwind CSS, Node.js, and other industry-standard tools.",
-},
-{
-  q: "Can I use purchased templates for commercial projects?",
-  a: "Yes. Template usage depends on the license provided with each product. Please review the license details before purchasing.",
-},
-{
-  q: "Do you offer refunds?",
-  a: "Due to the nature of digital products, refunds are generally not available. However, if you experience a technical issue, we'll be happy to help resolve it.",
-},
+    q: "What technologies do you use?",
+    a: "Our products and services are built using modern technologies such as React, Next.js, TypeScript, Tailwind CSS, Node.js, and other industry-standard tools.",
+  },
+  {
+    q: "Can I use purchased templates for commercial projects?",
+    a: "Yes. Template usage depends on the license provided with each product. Please review the license details before purchasing.",
+  },
+  {
+    q: "Do you offer refunds?",
+    a: "Due to the nature of digital products, refunds are generally not available. However, if you experience a technical issue, we'll be happy to help resolve it.",
+  },
 ];
 
 export default function FAQ() {
@@ -76,26 +78,51 @@ export default function FAQ() {
             return (
               <div
                 key={i}
-                className="border border-border rounded-xl bg-muted/30 backdrop-blur"
+                className="border border-border rounded-xl bg-muted/30 backdrop-blur overflow-hidden"
               >
+                {/* Question */}
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="w-full flex items-center justify-between px-6 py-4 text-left"
                 >
-                  <span className="font-medium">{faq.q}</span>
-                  <ChevronDown
-                    className={clsx(
-                      "w-5 h-5 transition-transform",
-                      isOpen && "rotate-180"
-                    )}
-                  />
+                  <span className="font-medium">
+                    {faq.q}
+                  </span>
+
+                  <motion.div
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{
+                      duration: 0.3,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <ChevronDown className="w-5 h-5" />
+                  </motion.div>
                 </button>
 
-                {isOpen && (
-                  <div className="px-6 pb-4 text-sm text-muted-foreground">
-                    {faq.a}
-                  </div>
-                )}
+                {/* Answer */}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{
+                        height: {
+                          duration: 0.35,
+                          ease: [0.4, 0, 0.2, 1],
+                        },
+                        opacity: {
+                          duration: 0.25,
+                        },
+                      }}
+                    >
+                      <div className="px-6 pb-5 text-sm leading-6 text-muted-foreground">
+                        {faq.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
