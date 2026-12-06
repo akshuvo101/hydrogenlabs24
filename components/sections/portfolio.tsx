@@ -2,209 +2,200 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import { ArrowRight, Code2, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
-import { GiThunderBlade } from "react-icons/gi";
+import { featuredProjects, projects } from "@/lib/projects";
+import type { Project } from "@/types/project";
 
-const projects = [
-  {
-    title: "Modern E-Commerce",
-    image: "/e-commerce.webp",
-    description:
-      "Full-featured e-commerce platform with high conversion UX and blazing fast performance.",
-    tech: ["Next.js", "Stripe", "Tailwind"],
-    result: "+35% Conversion",
-    client: "Startup Brand",
-    live: "https://e-commerce-site-khaki-two.vercel.app/",
-    github: "https://github.com/akshuvo101/e-commerce-site",
-    slug: "ecommerce",
-  },
-  {
-    title: "3D Solar System Simulation",
-    image: "/solar-system.webp",
-    description:
-      "A visually engaging 3D solar system simulator that showcases planetary orbits, rotations, and realistic space interactions in real time.",
-    tech: ["Next.js", "Three.js", "TypeScript"],
-    result: "Interactive 3D Experience",
-    client: "Academic Project",
-    live: "https://3-d-solar-system-simulation-gilt.vercel.app/",
-    github: "https://github.com/akshuvo101/3D-Solar-System-Simulation",
-    slug: "3d-solar-system-simulation",
-  },
-  {
-    title: "LimArt's Craftilla",
-    image: "/limarts-craftilla.webp",
-    description:
-      "A modern handcrafted products marketplace featuring elegant product showcases, seamless navigation, responsive design, and an engaging shopping experience for artisan creations.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    result: "Optimized Performance & UX",
-    client: "LimArts Craftilla",
-    live: "https://limart-s-craftilla.vercel.app/",
-    github: "https://github.com/akshuvo101/limart-s-craftilla",
-    slug: "limarts-craftilla",
-  },
-];
+type PortfolioProps = {
+  preview?: boolean;
+};
 
-export default function Portfolio() {
+function ProjectCover({ project }: { project: Project }) {
   return (
-    <section className="relative py-28 bg-background text-foreground overflow-hidden">
-
-      {/* 🌌 Background */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-muted/30 to-background" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-purple-500/20 blur-[120px] rounded-full" />
-
-      <div className="max-w-7xl mx-auto px-6">
-
-        {/* 🔥 Heading */}
-        <div className="text-center max-w-2xl mx-auto">
-          <p className="text-sm text-primary font-medium mb-3">
-            FEATURED PROJECTS
+    <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+      {project.image ? (
+        <Image
+          src={project.image}
+          alt={project.imageAlt ?? `${project.title} project screenshot`}
+          fill
+          sizes="(min-width: 1280px) 290px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div className="relative flex h-full flex-col justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-violet-950 p-5 text-white sm:p-6">
+          <div
+            aria-hidden="true"
+            className="absolute -right-8 -top-12 h-48 w-48 rounded-full bg-gradient-to-br from-blue-500/30 to-fuchsia-500/20 blur-3xl"
+          />
+          <p className="relative text-xs font-medium uppercase tracking-[0.2em] text-blue-200">
+            {project.category}
           </p>
+          <div className="relative mt-3 max-w-md border-l-2 border-blue-400 pl-4">
+            <p className="text-xl font-semibold tracking-tight sm:text-2xl">
+              {project.title}
+            </p>
+            <p className="mt-1 text-xs text-slate-300 sm:text-sm">
+              {project.subtitle}
+            </p>
+          </div>
+        </div>
+      )}
 
-          <h2 className="text-4xl md:text-5xl font-bold">
-            Real Results, Not Just{" "}
+      {project.status && (
+        <span
+          className={`absolute right-3 top-3 rounded-full border px-2.5 py-1 text-xs font-medium backdrop-blur-md ${
+            project.status === "In Progress"
+              ? "border-amber-300/50 bg-amber-950/75 text-amber-100"
+              : "border-emerald-300/40 bg-slate-950/75 text-emerald-100"
+          }`}
+        >
+          {project.status}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export default function Portfolio({ preview = false }: PortfolioProps) {
+  const displayedProjects = preview
+    ? featuredProjects.slice(0, 4)
+    : projects;
+
+  return (
+    <section className="relative overflow-hidden bg-background py-16 text-foreground sm:py-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-blue-500/[0.04] via-violet-500/[0.03] to-transparent"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.16em] text-primary">
+            Selected Work
+          </p>
+          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Projects, thoughtfully{" "}
             <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-              Pretty UI
+              built.
             </span>
           </h2>
-
-          <p className="mt-6 text-muted-foreground">
-            Discover high-performing digital products, premium templates, and real-world projects built to help businesses launch faster and grow with confidence.
+          <p className="mt-5 leading-7 text-muted-foreground">
+            Explore project work across commerce, student wellbeing, and travel.
+            Each case study shares verified scope and implementation details
+            where available.
           </p>
         </div>
 
-        {/* 🚀 Projects */}
-        <div className="mt-20 grid md:grid-cols-3 gap-10">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
+        <div className="mt-10 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6">
+          {displayedProjects.map((project, index) => (
+            <motion.article
+              key={project.slug}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative rounded-2xl overflow-hidden border border-border bg-white/70 dark:bg-white/5 backdrop-blur-xl hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl"
+              transition={{ duration: 0.45, delay: index * 0.04 }}
+              viewport={{ once: true, amount: 0.15 }}
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm transition-shadow duration-300 hover:shadow-xl"
             >
+              <Link
+                href={`/portfolio/${project.slug}`}
+                aria-label={`Read the ${project.title} case study`}
+                className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+              >
+                <ProjectCover project={project} />
+              </Link>
 
-              {/* 🔥 Result Badge */}
-              <div className="absolute top-4 right-4 z-20 text-xs px-3 py-1 rounded-full bg-black/80 text-white">
-                ⚡ {project.result}
-              </div>
+              <div className="flex flex-1 flex-col gap-3 p-4">
+                <div className="flex-1">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">
+                    {project.category}
+                  </p>
+                  <h3 className="mt-1.5 text-xl font-semibold tracking-tight">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-3 text-sm leading-5 text-muted-foreground">
+                    {project.description}
+                  </p>
+                </div>
 
-              {/* 🖼 Image */}
-              <div className="relative overflow-hidden">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  width={600}
-                  height={400}
-                  className="w-full h-[240px] object-cover transition duration-500 group-hover:scale-110"
-                />
+                {project.tech && project.tech.length > 0 && (
+                  <ul className="flex flex-wrap gap-1.5" aria-label="Technology stack">
+                    {project.tech.map((technology) => (
+                      <li
+                        key={technology}
+                        className="rounded-full border border-border bg-muted/50 px-2.5 py-1 text-xs text-muted-foreground"
+                      >
+                        {technology}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
-                {/* 🔥 Overlay */}
-                <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-4">
-
-                  <Link
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View live demo of ${project.title}`}
-                    className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium"
-                  >
-                    Live Demo
-                  </Link>
-
+                <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border/70 pt-3 text-xs">
                   <Link
                     href={`/portfolio/${project.slug}`}
-                    className="px-4 py-2 border border-white text-white rounded-lg text-sm"
+                    className="inline-flex items-center gap-1.5 font-medium text-primary transition hover:gap-2"
                   >
-                    Case Study
+                    Read case study
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-
-                </div>
-              </div>
-
-              {/* 📄 Content */}
-              <div className="p-6 space-y-4">
-
-                {/* Title */}
-                <h3 className="text-xl font-semibold">
-                  {project.title}
-                </h3>
-
-                {/* Client Type */}
-                <p className="text-xs text-muted-foreground">
-                  {project.client}
-                </p>
-
-                {/* Description */}
-                <p className="text-sm text-muted-foreground">
-                  {project.description}
-                </p>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((item, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary border border-primary/20"
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} live demo in a new tab`}
+                      className="inline-flex items-center gap-1.5 text-muted-foreground transition hover:text-foreground"
                     >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Bottom Links */}
-                <div className="flex items-center justify-between pt-2">
-
-                  <Link
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View live site for ${project.title}`}
-                    className="flex items-center gap-2 text-sm text-primary hover:underline"
-                  >
-                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    Live
-                  </Link>
-
-                  <Link
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-                  >
-                    <GiThunderBlade className="w-4 h-4" />
-                    Code
-                  </Link>
-
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      Live demo
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} source repository in a new tab`}
+                      className="inline-flex items-center gap-1.5 text-muted-foreground transition hover:text-foreground"
+                    >
+                      <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      GitHub
+                    </a>
+                  )}
                 </div>
               </div>
-
-              {/* Glow Hover */}
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-10 transition duration-500 pointer-events-none" />
-            </motion.div>
+            </motion.article>
           ))}
         </div>
 
-        {/* 🚀 CTA SECTION */}
-        <div className="mt-28 text-center">
+        {preview && (
+          <div className="mt-10 text-center">
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-muted/40 px-6 py-3 font-semibold transition-colors hover:bg-muted"
+            >
+              See More
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
 
-          <h3 className="text-3xl font-bold">
-            Want results like these?
+        <div className="mt-14 rounded-3xl border border-border bg-gradient-to-r from-blue-500/[0.06] via-violet-500/[0.04] to-pink-500/[0.06] px-6 py-8 text-center sm:px-10">
+          <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Have a project in mind?
           </h3>
-
-          <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-            Whether you need a premium template or a custom-built website, Webtila delivers modern digital solutions designed for performance, scalability, and business growth.
+          <p className="mx-auto mt-3 max-w-xl leading-7 text-muted-foreground">
+            Tell us what you are planning, and we can discuss a suitable digital
+            solution together.
           </p>
-
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 mt-8 px-8 py-3 rounded-lg bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white font-medium hover:opacity-90 transition"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 px-6 py-3 font-medium text-white transition hover:opacity-90"
           >
-            Start Your Project
-            <ArrowRight className="w-4 h-4" />
+            Discuss your project
+            <ArrowRight className="h-4 w-4" />
           </Link>
-
         </div>
       </div>
     </section>

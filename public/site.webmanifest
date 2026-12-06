@@ -1,7 +1,7 @@
 {
-  "name": "Webtila",
-  "short_name": "Webtila",
-  "description": "Premium Web Templates & Full-Stack Web Solutions",
+  "name": "Hydrogen Labs",
+  "short_name": "Hydrogen Labs",
+  "description": "Hydrogen Labs — Technology & Digital Solutions. Engineering the Future.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -14,8 +14,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#0f172a",
-  "background_color": "#0f172a",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
   "display": "standalone",
   "start_url": "/",
   "scope": "/"

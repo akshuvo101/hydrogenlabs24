@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f766e"/><stop offset="1" stop-color="#155e75"/></linearGradient>
+    <linearGradient id="slot" x2="1"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <circle cx="1040" cy="80" r="220" fill="#99f6e4" opacity=".12"/>
+  <rect x="74" y="58" width="1052" height="604" rx="30" fill="#f8fafc"/>
+  <rect x="74" y="58" width="1052" height="82" rx="30" fill="#fff"/>
+  <path d="M74 110v30h1052v-30" fill="#fff"/>
+  <rect x="112" y="90" width="188" height="18" rx="9" fill="#0f172a"/>
+  <rect x="112" y="178" width="560" height="430" rx="18" fill="#fff"/>
+  <rect x="144" y="206" width="210" height="18" rx="9" fill="#1e293b"/>
+  <rect x="520" y="204" width="112" height="40" rx="12" fill="#ccfbf1"/>
+  <g fill="#e2e8f0">
+    <rect x="144" y="276" width="72" height="48" rx="12"/><rect x="230" y="276" width="72" height="48" rx="12"/><rect x="316" y="276" width="72" height="48" rx="12"/><rect x="402" y="276" width="72" height="48" rx="12"/><rect x="488" y="276" width="72" height="48" rx="12"/><rect x="574" y="276" width="64" height="48" rx="12"/>
+    <rect x="144" y="336" width="72" height="48" rx="12"/><rect x="230" y="336" width="72" height="48" rx="12"/><rect x="316" y="336" width="72" height="48" rx="12"/><rect x="402" y="336" width="72" height="48" rx="12"/><rect x="488" y="336" width="72" height="48" rx="12"/><rect x="574" y="336" width="64" height="48" rx="12"/>
+    <rect x="144" y="396" width="72" height="48" rx="12"/><rect x="230" y="396" width="72" height="48" rx="12"/><rect x="316" y="396" width="72" height="48" rx="12"/><rect x="402" y="396" width="72" height="48" rx="12"/><rect x="488" y="396" width="72" height="48" rx="12"/><rect x="574" y="396" width="64" height="48" rx="12"/>
+  </g>
+  <rect x="230" y="336" width="72" height="48" rx="12" fill="#99f6e4"/>
+  <rect x="402" y="396" width="72" height="48" rx="12" fill="url(#slot)"/>
+  <rect x="702" y="178" width="390" height="430" rx="18" fill="#fff"/>
+  <rect x="734" y="208" width="190" height="18" rx="9" fill="#1e293b"/>
+  <rect x="734" y="260" width="326" height="82" rx="14" fill="#ecfeff"/>
+  <circle cx="774" cy="301" r="18" fill="#2dd4bf"/>
+  <rect x="810" y="288" width="214" height="12" rx="6" fill="#475569"/>
+  <rect x="810" y="310" width="168" height="10" rx="5" fill="#94a3b8"/>
+  <rect x="734" y="360" width="326" height="82" rx="14" fill="#f0fdfa"/>
+  <circle cx="774" cy="401" r="18" fill="#38bdf8"/>
+  <rect x="810" y="388" width="214" height="12" rx="6" fill="#475569"/>
+  <rect x="810" y="410" width="168" height="10" rx="5" fill="#94a3b8"/>
+  <rect x="734" y="460" width="326" height="82" rx="14" fill="#f8fafc"/>
+  <circle cx="774" cy="501" r="18" fill="#818cf8"/>
+  <rect x="810" y="488" width="214" height="12" rx="6" fill="#475569"/>
+  <rect x="810" y="510" width="168" height="10" rx="5" fill="#94a3b8"/>
+</svg>

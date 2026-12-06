@@ -11,8 +11,6 @@ const Testimonials = dynamic(
   () => import("@/components/sections/testimonials"),
 );
 
-const Shop = dynamic(() => import("@/components/sections/shop"));
-
 const Pricing = dynamic(() => import("@/components/sections/pricing"));
 
 const FAQ = dynamic(() => import("@/components/sections/faq"));
@@ -25,11 +23,10 @@ export default function HomeSections() {
   return (
     <>
       <Hero />
-      <Services />
+      <Services featuredOnly />
       <About />
-      <Portfolio />
+      <Portfolio preview />
       <Testimonials />
-      <Shop />
       <Pricing />
       <FAQ />
       <CTA />

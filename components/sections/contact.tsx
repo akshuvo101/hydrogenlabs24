@@ -1,215 +1,343 @@
+
 "use client";
 
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Phone, MapPin, Send } from "lucide-react";
 import { useState } from "react";
+import { getServiceBySlug, services } from "@/lib/services";
 
-export default function Contact() {
+type ContactProps = {
+  selectedService?: string;
+  headingLevel?: "h1" | "h2";
+};
+
+export default function Contact({
+  selectedService,
+  headingLevel = "h2",
+}: ContactProps) {
   const [loading, setLoading] = useState(false);
+  const [feedback, setFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
-  async function handleSubmit(
-    e: React.FormEvent<HTMLFormElement>
-  ) {
+  const initialService =
+    getServiceBySlug(selectedService ?? "")?.slug ?? "";
+  const Heading = headingLevel;
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
     setLoading(true);
+    setFeedback(null);
 
     const form = e.currentTarget;
     const formData = new FormData(form);
 
+    const service = getServiceBySlug(
+      String(formData.get("service") ?? "")
+    );
+
+    const phone = String(formData.get("phone") ?? "").trim();
+    const budget = String(formData.get("budget") ?? "").trim();
+    const requirements = String(formData.get("message") ?? "").trim();
+
+    const message = [
+      `Service: ${service?.title ?? "Not specified"}`,
+      phone && `Phone: ${phone}`,
+      budget && `Budget: ${budget}`,
+      `Project requirements:\n${requirements}`,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
         },
-
         body: JSON.stringify({
           name: formData.get("name"),
           email: formData.get("email"),
-          message: formData.get("message"),
+          message,
         }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data.error || "Something went wrong");
+        setFeedback({
+          type: "error",
+          message: data.error || "Something went wrong. Please try again.",
+        });
         return;
       }
 
-      alert("✅ Message sent successfully!");
-
-      /* 🔥 Reset Form */
+      setFeedback({
+        type: "success",
+        message: "Message sent successfully. We’ll be in touch soon.",
+      });
       form.reset();
-
     } catch (error) {
       console.error(error);
-      alert("Something went wrong!");
+      setFeedback({
+        type: "error",
+        message: "Something went wrong. Please try again.",
+      });
     } finally {
       setLoading(false);
     }
   }
 
+  const inputClass =
+    "mt-1.5 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20";
+
   return (
     <section
       id="contact"
-      className="relative py-28 bg-background text-foreground overflow-hidden"
+      className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-background px-5 py-6 text-foreground"
     >
-      {/* 🌌 Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[450px] h-[250px] bg-purple-500/20 blur-[120px] rounded-full" />
+      {/* Subtle background glow */}
+      <div className="pointer-events-none absolute left-1/4 top-0 h-64 w-64 rounded-full bg-blue-500/10 blur-[100px]" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-purple-500/10 blur-[100px]" />
 
-      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 lg:min-h-[calc(100svh-10rem)] lg:grid-cols-2 lg:gap-12">
 
-        {/* 🔹 LEFT */}
-        <div>
-          <p className="text-sm text-primary font-medium mb-3">
-            CONTACT
+        {/* LEFT SIDE */}
+        <div className="flex flex-col justify-center">
+
+          <p className="mb-2 text-xs font-bold tracking-[0.22em] text-primary">
+            GET IN TOUCH
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-            Let’s Work
-            <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-              {" "}Together
+          <Heading className="text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
+            Let’s Build
+            <span className="block bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+              Something Great.
             </span>
-          </h2>
+          </Heading>
 
-          <p className="mt-6 text-muted-foreground max-w-md leading-relaxed">
-            Have a project idea or business goal?
-            Let’s build something modern, scalable
-            and high-converting together.
+          <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground sm:text-base">
+            Have an idea or a business goal? Let’s turn it into
+            a modern digital experience that makes an impact.
           </p>
 
-          {/* 🔥 Quick Info */}
-          <div className="mt-10 space-y-6 text-sm">
+          {/* Contact information */}
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
 
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-muted/40 border border-border">
-                <Mail className="w-5 h-5 text-primary" />
+            <a
+              href="https://wa.me/8801923184970"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-1 items-center gap-3 rounded-xl border border-border bg-muted/20 p-3.5 transition hover:border-primary/50 hover:bg-muted/40"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                <Phone className="h-5 w-5 text-primary" />
               </div>
 
-              <div>
-                <p className="text-muted-foreground text-xs">
-                  Email
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold tracking-wider text-muted-foreground">
+                  WHATSAPP / CALL
                 </p>
-
-                <p className="font-medium">
-                  akshuvo166@gmail.com
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-muted/40 border border-border">
-                <Phone className="w-5 h-5 text-primary" />
-              </div>
-
-              <div>
-                <p className="text-muted-foreground text-xs">
-                  Phone
-                </p>
-
-                <p className="font-medium">
+                <p className="mt-1 text-sm font-semibold">
                   +880 1923-184970
                 </p>
               </div>
-            </div>
+            </a>
 
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-muted/40 border border-border">
-                <MapPin className="w-5 h-5 text-primary" />
+            <div className="flex flex-1 items-center gap-3 rounded-xl border border-border bg-muted/20 p-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                <MapPin className="h-5 w-5 text-primary" />
               </div>
 
               <div>
-                <p className="text-muted-foreground text-xs">
-                  Location
+                <p className="text-[10px] font-semibold tracking-wider text-muted-foreground">
+                  LOCATION
                 </p>
-
-                <p className="font-medium">
+                <p className="mt-1 text-sm font-semibold">
                   Dhaka, Bangladesh
                 </p>
               </div>
             </div>
-
           </div>
 
-          {/* 🔥 Mini Trust */}
-          <div className="mt-10 flex flex-wrap gap-4 text-xs text-muted-foreground">
-            <div className="px-4 py-2 rounded-full border border-border bg-muted/40">
-              ⚡ Fast Response
-            </div>
-
-            <div className="px-4 py-2 rounded-full border border-border bg-muted/40">
-              🚀 Modern Stack
-            </div>
-
-            <div className="px-4 py-2 rounded-full border border-border bg-muted/40">
-              💬 Free Consultation
-            </div>
+          {/* Short trust message */}
+          <div className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            Available for new projects
+            <span className="mx-1 text-border">|</span>
+            Free consultation
           </div>
         </div>
 
-        {/* 🔹 RIGHT FORM */}
+        {/* RIGHT SIDE: COMPACT FORM */}
         <form
+          id="contact-form"
           onSubmit={handleSubmit}
-          className="relative rounded-3xl border border-border bg-muted/30 backdrop-blur-xl p-8 md:p-10 space-y-6 shadow-2xl"
+          aria-busy={loading}
+          className="relative space-y-3.5 rounded-2xl border border-border bg-muted/30 p-5 shadow-xl backdrop-blur-xl sm:p-6"
         >
-          {/* Glow */}
-          <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-pink-500/5 pointer-events-none" />
-
-          <div className="relative">
-            <label className="text-sm font-medium">
-              Full Name
-            </label>
-
-            <input
-              name="name"
-              required
-              placeholder="John Doe"
-              className="w-full mt-2 px-4 py-3 rounded-xl bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary transition"
-            />
+          <div className="mb-4">
+            <h3 className="text-xl font-bold">
+              Start a Project
+            </h3>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Tell us a little about your project.
+            </p>
           </div>
 
-          <div className="relative">
-            <label className="text-sm font-medium">
-              Email Address
-            </label>
+          {/* Name and Email */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="text-xs font-medium"
+              >
+                Full Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autoComplete="name"
+                placeholder="Your name"
+                className={inputClass}
+              />
+            </div>
 
-            <input
-              name="email"
-              type="email"
-              required
-              placeholder="john@example.com"
-              className="w-full mt-2 px-4 py-3 rounded-xl bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary transition"
-            />
+            <div>
+              <label
+                htmlFor="contact-email"
+                className="text-xs font-medium"
+              >
+                Email Address
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="you@example.com"
+                className={inputClass}
+              />
+            </div>
           </div>
 
-          <div className="relative">
-            <label className="text-sm font-medium">
-              Project Details
+          {/* Service */}
+          <div>
+            <label
+              htmlFor="contact-service"
+              className="text-xs font-medium"
+            >
+              Service
+            </label>
+
+            <select
+              id="contact-service"
+              name="service"
+              defaultValue={initialService}
+              className={inputClass}
+            >
+              <option value="">
+                Choose a service (optional)
+              </option>
+
+              {services.map((serviceOption) => (
+                <option
+                  key={serviceOption.id}
+                  value={serviceOption.slug}
+                >
+                  {serviceOption.title}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Phone and Budget */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="contact-phone"
+                className="text-xs font-medium"
+              >
+                Phone <span className="text-muted-foreground">(Optional)</span>
+              </label>
+
+              <input
+                id="contact-phone"
+                name="phone"
+                type="tel"
+                maxLength={30}
+                autoComplete="tel"
+                placeholder="Phone number"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-budget"
+                className="text-xs font-medium"
+              >
+                Budget <span className="text-muted-foreground">(Optional)</span>
+              </label>
+
+              <input
+                id="contact-budget"
+                name="budget"
+                type="text"
+                maxLength={100}
+                placeholder="Estimated budget"
+                className={inputClass}
+              />
+            </div>
+          </div>
+
+          {/* Message */}
+          <div>
+            <label
+              htmlFor="contact-message"
+              className="text-xs font-medium"
+            >
+              Project Requirements
             </label>
 
             <textarea
+              id="contact-message"
               name="message"
               required
-              rows={6}
-              placeholder="Tell me about your project..."
-              className="w-full mt-2 px-4 py-3 rounded-xl bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary transition resize-none"
+              minLength={10}
+              maxLength={2000}
+              rows={3}
+              placeholder="What would you like to build?"
+              className={`${inputClass} resize-none`}
             />
           </div>
 
+          {/* Submit */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white font-medium hover:opacity-90 transition flex items-center justify-center gap-2"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <Send className="w-4 h-4" />
-
+            <Send className="h-4 w-4" />
             {loading ? "Sending..." : "Send Message"}
           </button>
 
-          <p className="text-xs text-center text-muted-foreground">
-            🔒 Your information is secure & never shared
+          {feedback && (
+            <p
+              role={feedback.type === "error" ? "alert" : "status"}
+              className={`text-center text-sm ${
+                feedback.type === "error" ? "text-red-600" : "text-emerald-600"
+              }`}
+            >
+              {feedback.message}
+            </p>
+          )}
+
+          <p className="text-center text-[10px] text-muted-foreground">
+            🔒 Your details are used only to respond to your inquiry.
           </p>
         </form>
       </div>

@@ -4,16 +4,14 @@ import Portfolio from "@/components/sections/portfolio";
 import Pricing from "@/components/sections/pricing";
 import CTA from "@/components/sections/cta";
 import Testimonials from "@/components/sections/testimonials";
-import Shop from "@/components/sections/shop";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Services />
-      <Portfolio />
+      <Services featuredOnly />
+      <Portfolio preview />
       <Testimonials/>
-      <Shop />
       <Pricing />
       <CTA />
     </>

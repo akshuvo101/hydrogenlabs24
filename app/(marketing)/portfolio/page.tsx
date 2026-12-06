@@ -4,7 +4,7 @@ import Portfolio from "@/components/sections/portfolio";
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "Explore my portfolio of modern websites, e-commerce platforms and web applications built with Next.js.",
+    "Explore selected Hydrogen Labs projects and case studies across e-commerce, student wellbeing, and travel.",
 };
 
 export default function PortfolioPage() {

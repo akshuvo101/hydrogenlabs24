@@ -1,18 +1,24 @@
-"use client";
 
 import {
   SiNextdotjs,
   SiReact,
+  SiTypescript,
   SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiPython,
   SiSupabase,
-  SiStripe,
+  SiLangchain,
+  SiLanggraph,
+  SiGooglegemini,
 } from "react-icons/si";
 
 const technologies = [
   {
     name: "Next.js",
     icon: SiNextdotjs,
-    color: "#FFFFFF",
+    color: "",
+    className: "text-black dark:text-white",
   },
   {
     name: "React",
@@ -20,9 +26,29 @@ const technologies = [
     color: "#61DAFB",
   },
   {
+    name: "TypeScript",
+    icon: SiTypescript,
+    color: "#3178C6",
+  },
+  {
     name: "Tailwind CSS",
     icon: SiTailwindcss,
     color: "#38BDF8",
+  },
+  {
+    name: "Node.js",
+    icon: SiNodedotjs,
+    color: "#5FA04E",
+  },
+  {
+    name: "Express.js",
+    icon: SiExpress,
+    color: "#555555",
+  },
+  {
+    name: "Python",
+    icon: SiPython,
+    color: "#3776AB",
   },
   {
     name: "Supabase",
@@ -30,22 +56,30 @@ const technologies = [
     color: "#3ECF8E",
   },
   {
-    name: "Stripe",
-    icon: SiStripe,
-    color: "#635BFF",
+    name: "Google Gemini",
+    icon: SiGooglegemini,
+    color: "#8E75FF",
+  },
+  {
+    name: "LangChain",
+    icon: SiLangchain,
+    color: "#1C9B72",
+  },
+  {
+    name: "LangGraph",
+    icon: SiLanggraph,
+    color: "#1C9B72",
   },
 ];
 
 export default function TechIcons() {
   return (
     <div className="mt-10 mb-10">
-
       <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground">
-        Powered by Modern Technologies
+        Built with Modern Technologies
       </p>
 
       <div className="mx-auto flex w-fit flex-wrap justify-center gap-4 lg:mx-0 lg:justify-start">
-
         {technologies.map((tech) => {
           const Icon = tech.icon;
 
@@ -76,14 +110,16 @@ export default function TechIcons() {
                   size={28}
                   aria-label={tech.name}
                   title={tech.name}
-                  style={{
-                    color: tech.color,
-                  }}
+                  className={tech.className ?? ""}
+                  style={
+                    tech.color
+                      ? { color: tech.color }
+                      : undefined
+                  }
                 />
               </div>
 
               {/* Tooltip */}
-
               <div
                 className="
                   pointer-events-none

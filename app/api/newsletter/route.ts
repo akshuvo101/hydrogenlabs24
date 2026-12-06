@@ -133,7 +133,7 @@ export async function POST(req: Request) {
     /* ----------------------------- */
 
     const notify = await resend.emails.send({
-      from: "Webtila <onboarding@resend.dev>",
+      from: "Hydrogen Labs <onboarding@resend.dev>",
       to: ["akshuvo166@gmail.com"],
       replyTo: email,
       subject: "🚀 New Newsletter Subscriber",
@@ -159,9 +159,9 @@ export async function POST(req: Request) {
     /* ----------------------------- */
 
     const autoReply = await resend.emails.send({
-      from: "Webtila <onboarding@resend.dev>",
+      from: "Hydrogen Labs <onboarding@resend.dev>",
       to: email,
-      subject: "Welcome to Webtila 🚀",
+      subject: "Welcome to Hydrogen Labs 🚀",
       html: `
       <div style="font-family:Arial,sans-serif;padding:24px;max-width:600px;margin:auto">
 
@@ -169,7 +169,7 @@ export async function POST(req: Request) {
 
       <p>
       Thank you for subscribing to the
-      <strong>Webtila Newsletter</strong>.
+      <strong>Hydrogen Labs Newsletter</strong>.
       </p>
 
       <p>
@@ -190,7 +190,7 @@ export async function POST(req: Request) {
       <p>
       Best Regards,
       <br />
-      <strong>Webtila Team</strong>
+      <strong>Hydrogen Labs Team</strong>
       </p>
 
       </div>

@@ -4,18 +4,30 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --border: #e4e4e7;
+  --primary: #2563eb;
 }
 
 html.dark {
   --background: #000000;
   --foreground: #ffffff;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --primary: #60a5fa;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -28,7 +40,7 @@ html.dark {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 /* ==========================================
@@ -84,29 +96,6 @@ body {
   .animate-hero-glow-1,
   .animate-hero-glow-2,
   .animate-hero-glow-3 {
-    animation: none;
-  }
-}
-
-
-@keyframes heroDeviceEnter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.animate-hero-device-enter {
-  animation: heroDeviceEnter 0.55s ease-out both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-hero-device-enter {
     animation: none;
   }
 }

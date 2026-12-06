@@ -47,7 +47,7 @@ export default function Testimonials() {
           </h2>
 
           <p className="mt-6 text-muted-foreground">
-            Real feedback from clients who trusted Webtila to build high-quality digital products and modern web solutions.
+            Real feedback from clients who trusted Hydrogen Labs to build high-quality digital products and modern web solutions.
           </p>
         </div>
 

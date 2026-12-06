@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 export default function DesktopFrame() {
@@ -12,8 +10,6 @@ export default function DesktopFrame() {
         sm:w-[88%]
         md:w-full
         max-w-[700px]
-        animate-hero-device-enter
-        will-change-transform
       "
     >
       {/* Glow */}
@@ -49,12 +45,11 @@ export default function DesktopFrame() {
         {/* Screen */}
         <div className="overflow-hidden rounded-[24px] bg-black">
           <Image
-            src="/hero-desk-3.webp"
-            alt="Webtila Desktop Preview"
+            src="/hydrozen-labs.png"
+            alt="Hydrogen Labs Desktop Preview"
             width={1400}
             height={900}
-            priority
-            fetchPriority="high"
+            preload
             quality={70}
             sizes="(max-width: 768px) 92vw, (max-width: 1024px) 88vw, 700px"
             className="block h-auto w-full object-cover"

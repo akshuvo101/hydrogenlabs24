@@ -1,51 +1,45 @@
-"use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 import TechIcons from "./TechIcons";
 
 export default function HeroContent() {
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -40 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.8 }}
-      className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left"
-    >
+    <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
       {/* Badge */}
       <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 backdrop-blur-xl">
         <Sparkles className="h-4 w-4 text-primary" />
 
         <span className="text-sm font-medium text-primary">
-          🚀 Modern Web Solutions
+          🚀 Digital Agency & Technology Solutions
         </span>
       </div>
 
       {/* Heading */}
       <h1 className="mt-7 text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-[2rem] lg:text-[3rem]">
-        Crafting{" "}
+        We Build{" "}
         <span className="bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 bg-clip-text text-transparent">
-          Premium Digital
+          Digital Experiences
         </span>
         <br />
-        Experiences That Perform.
+        That Move Businesses Forward.
       </h1>
 
       {/* Description */}
       <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg">
-        Premium Next.js templates and custom web solutions crafted for
-        startups, agencies, and modern businesses.
+        Hydrogen Labs designs and develops modern websites, powerful web
+        applications, and intelligent AI-powered solutions to help businesses
+        grow in the digital world.
       </p>
 
       {/* Buttons */}
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
         <Link
-          href="/shop"
+          href="/services"
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
-          Browse Templates
+          Explore Our Services
           <ArrowRight className="h-5 w-5" />
         </Link>
 
@@ -61,6 +55,6 @@ export default function HeroContent() {
       <div className="mt-8 flex justify-center lg:justify-start">
         <TechIcons />
       </div>
-    </motion.div>
+    </div>
   );
 }

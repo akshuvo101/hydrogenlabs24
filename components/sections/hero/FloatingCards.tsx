@@ -1,5 +1,3 @@
-"use client";
-
 import { Gauge, Globe, Smartphone } from "lucide-react";
 
 const cards = [

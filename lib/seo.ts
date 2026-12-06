@@ -1,34 +1,27 @@
 import type { Metadata } from "next";
 
 const siteConfig = {
-  name: "Webtila",
-  title: "Webtila | Premium Web Templates & Full-Stack Web Solutions",
+  name: "Hydrogen Labs",
+  title: "Hydrogen Labs | Technology & Digital Solutions",
   description:
-    "Webtila creates premium web templates, UI kits, and modern full-stack web solutions for startups, businesses, and developers.",
+    "Hydrogen Labs designs and builds accessible, high-performance websites, web applications, e-commerce experiences, and AI-powered solutions for growing businesses.",
 
-  url: "https://webtila.com",
+  url: "https://hydrogenlabs24.vercel.app",
 
   ogImage: "/og-image.jpg",
 
-  creator: "Webtila",
+  creator: "Hydrogen Labs",
 
   keywords: [
-    "Webtila",
-    "Next.js Templates",
-    "React Templates",
-    "UI Kits",
-    "Website Templates",
-    "Landing Pages",
-    "Portfolio",
-    "Business Website",
-    "Restaurant Website",
-    "E-commerce Template",
-    "SaaS Template",
-    "Next.js",
-    "React",
-    "Tailwind CSS",
-    "TypeScript",
-    "Stripe",
+    "Hydrogen Labs",
+    "web development agency",
+    "business website development",
+    "e-commerce website development",
+    "custom web applications",
+    "AI integration services",
+    "accessible web design",
+    "performance optimization",
+    "search engine optimization",
   ],
 };
 
@@ -37,7 +30,7 @@ export const defaultMetadata: Metadata = {
 
   title: {
     default: siteConfig.title,
-    template: "%s | Webtila",
+    template: "%s | Hydrogen Labs",
   },
 
   description: siteConfig.description,

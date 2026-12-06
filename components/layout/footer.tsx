@@ -1,40 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
-  FaFacebookF,
   FaGithub,
   FaWhatsapp,
 } from "react-icons/fa";
-import { LiaLinkedin } from "react-icons/lia";
 import { Mail, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
 export default function Footer() {
   const whatsappNumber = "8801923184970"; // 🔥 replace
-
-  const [time, setTime] = useState("");
-
-  /* ⏱ Live Time */
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-
-      setTime(
-        now.toLocaleString("en-US", {
-          dateStyle: "medium",
-          timeStyle: "short",
-        }),
-      );
-    };
-
-    updateTime();
-
-    const interval = setInterval(updateTime, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
 
   /* 📦 WhatsApp */
   const handleWhatsApp = () => {
@@ -100,8 +76,8 @@ export default function Footer() {
             <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border border-border bg-muted/40 backdrop-blur flex items-center justify-center shadow-lg group-hover:scale-105 transition duration-300">
 
               <Image
-                src="/webtila-logo-4.webp"
-                alt="Webtila Logo"
+                src="/hydrogen-labs-mark.svg"
+                alt=""
                 fill
                 className="object-cover"
               />
@@ -110,11 +86,11 @@ export default function Footer() {
             {/* Brand Text */}
             <div className="flex flex-col leading-none text-left">
               <span className="text-2xl font-bold bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                Webtila
+                Hydrogen Labs
               </span>
 
               <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-muted-foreground mt-1">
-                Modern Web & Digital Solutions
+                Engineering the Future.
               </span>
             </div>
           </Link>
@@ -123,16 +99,6 @@ export default function Footer() {
           <p className="mt-5 text-sm text-muted-foreground max-w-xs leading-relaxed">
             Building modern, scalable and high-performance web
             applications with premium user experience.
-          </p>
-
-          {/* 🔥 Live Time */}
-          <p className="mt-4 text-xs text-muted-foreground">
-            🕒 {time}
-          </p>
-
-          {/* 🔥 Fake Activity */}
-          <p className="mt-2 text-xs text-green-400">
-            ⚡ Last project delivered 2 days ago
           </p>
 
           {/* WhatsApp */}
@@ -158,7 +124,6 @@ export default function Footer() {
               "Services",
               "About",
               "Portfolio",
-              "Shop",
               "Pricing",
               "Contact",
             ].map((item) => (
@@ -197,7 +162,7 @@ export default function Footer() {
               href="https://github.com/akshuvo101"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Visit Webtila on GitHub"
+              aria-label="Visit Hydrogen Labs on GitHub"
               className="group p-3 rounded-xl border border-border bg-muted/40 hover:bg-white/10 hover:border-white/20 transition duration-300"
             >
               <FaGithub
@@ -241,9 +206,14 @@ export default function Footer() {
           {/* Newsletter Form */}
           <form
             onSubmit={handleSubscribe}
+            aria-label="Newsletter subscription"
             className="flex flex-col gap-3"
           >
+            <label htmlFor="newsletter-email" className="sr-only">
+              Email address
+            </label>
             <input
+              id="newsletter-email"
               type="email"
               required
               value={email}
@@ -274,7 +244,7 @@ export default function Footer() {
 
       {/* 🔻 Bottom */}
       <div className="border-t border-border py-6 text-center text-sm text-muted-foreground px-6">
-        © {new Date().getFullYear()} Webtila. All rights reserved.
+        © {new Date().getFullYear()} Hydrogen Labs. All rights reserved.
       </div>
     </footer>
   );

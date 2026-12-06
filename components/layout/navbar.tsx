@@ -15,7 +15,6 @@ const navLinks = [
   { name: "Services", href: "/services" },
   { name: "About", href: "/about" },
   { name: "Portfolio", href: "/portfolio" },
-  { name: "Shop", href: "/shop" },
   { name: "Pricing", href: "/pricing" },
   { name: "Contact", href: "/contact" },
 ];
@@ -24,15 +23,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [mounted, setMounted] = useState(false);
 
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
-
-  /* Prevent hydration mismatch */
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   /* Scroll */
   useEffect(() => {
@@ -57,28 +50,6 @@ export default function Navbar() {
     setTheme(theme === "dark" ? "light" : "dark");
   };
 
-  if (!mounted) {
-    return (
-      <header className="fixed top-0 left-0 w-full z-50">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="relative h-10 w-10 overflow-hidden rounded-xl bg-white/70 dark:bg-white/5" />
-
-            <div className="flex flex-col leading-none">
-              <span className="text-lg font-bold text-primary">
-                Webtila
-              </span>
-
-              <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                Modern Web & Digital Solutions
-              </span>
-            </div>
-          </Link>
-        </div>
-      </header>
-    );
-  }
-
   return (
     <>
       {/* Progress Bar */}
@@ -100,8 +71,8 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative w-10 h-10 overflow-hidden rounded-xl bg-white/70 dark:bg-white/5 shadow-lg">
               <Image
-                src="/webtila-logo-4.webp"
-                alt="Webtila Logo"
+                src="/hydrogen-labs-mark.svg"
+                alt="Hydrogen Labs"
                 fill
                 sizes="40px"
                 className="object-cover transition duration-500 group-hover:scale-110"
@@ -112,17 +83,17 @@ export default function Navbar() {
             {/* Brand Text */}
             <div className="flex flex-col leading-none">
               <span className="text-lg font-bold bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                Webtila
+                Hydrogen Labs
               </span>
 
               <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                Modern Web & Digital Solutions
+                Engineering the Future.
               </span>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex gap-8 text-sm font-medium">
+          <nav aria-label="Primary navigation" className="hidden md:flex gap-8 text-sm font-medium">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
 
@@ -130,6 +101,7 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   className="relative group"
                 >
                   <span
@@ -159,13 +131,10 @@ export default function Navbar() {
             <button
               onClick={toggleDark}
               className="p-2 rounded-lg bg-muted/40 hover:bg-muted transition"
-              aria-label="Toggle theme"
+              aria-label="Toggle color theme"
             >
-              {theme === "dark" ? (
-                <Sun className="w-4 h-4 text-yellow-400" />
-              ) : (
-                <Moon className="w-4 h-4" />
-              )}
+              <Sun className="hidden h-4 w-4 text-yellow-400 dark:block" />
+              <Moon className="h-4 w-4 dark:hidden" />
             </button>
 
             {/* Availability */}
@@ -218,12 +187,13 @@ export default function Navbar() {
               exit={{ opacity: 0, y: -20 }}
               className="md:hidden mt-3 mx-4 rounded-xl bg-background/90 backdrop-blur-xl p-6 shadow-xl"
             >
-              <div className="flex flex-col gap-5">
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-5">
                 {navLinks.map((link) => (
                   <Link
                     key={link.name}
                     href={link.href}
                     onClick={() => setOpen(false)}
+                    aria-current={pathname === link.href ? "page" : undefined}
                     className="text-lg text-muted-foreground hover:text-foreground transition"
                   >
                     {link.name}
@@ -237,7 +207,7 @@ export default function Navbar() {
                 >
                   Start Project
                 </Link>
-              </div>
+              </nav>
             </motion.div>
           )}
         </AnimatePresence>

@@ -124,7 +124,7 @@ export async function POST(req: Request) {
     /* ----------------------------- */
 
     const notify = await resend.emails.send({
-      from: "Webtila <onboarding@resend.dev>",
+      from: "Hydrogen Labs <onboarding@resend.dev>",
       to: ["akshuvo166@gmail.com"],
       replyTo: email,
       subject: `🔥 New Contact Lead from ${safeName}`,
@@ -172,7 +172,7 @@ export async function POST(req: Request) {
     /* ----------------------------- */
 
     const autoReply = await resend.emails.send({
-      from: "Webtila <onboarding@resend.dev>",
+      from: "Hydrogen Labs <onboarding@resend.dev>",
       to: email,
       subject: "We received your message 🚀",
       html: `
@@ -182,7 +182,7 @@ export async function POST(req: Request) {
 
       <p>
       Thank you for contacting
-      <strong>Webtila</strong>.
+      <strong>Hydrogen Labs</strong>.
       </p>
 
       <p>
@@ -204,7 +204,7 @@ export async function POST(req: Request) {
       <p>
       Best Regards,
       <br />
-      <strong>Webtila Team</strong>
+      <strong>Hydrogen Labs Team</strong>
       </p>
 
       </div>

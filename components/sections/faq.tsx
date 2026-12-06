@@ -3,17 +3,16 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
 
 const faqs = [
   {
-    q: "What does Webtila offer?",
-    a: "Webtila provides premium website templates, UI kits, dashboards, digital assets, and custom web development services for businesses, startups, and creators.",
+    q: "What does Hydrogen Labs offer?",
+    a: "Hydrogen Labs provides premium website templates, UI kits, dashboards, digital assets, and custom web development services for businesses, startups, and creators.",
   },
   {
     q: "Can I request a custom website or web application?",
-    a: "Yes. In addition to ready-made templates, Webtila offers custom website and full-stack web application development tailored to your business needs.",
+    a: "Yes. In addition to ready-made templates, Hydrogen Labs offers custom website and full-stack web application development tailored to your business needs.",
   },
   {
     q: "Are your templates easy to customize?",
@@ -74,6 +73,7 @@ export default function FAQ() {
         <div className="mt-12 space-y-4">
           {faqs.map((faq, i) => {
             const isOpen = open === i;
+            const answerId = `faq-answer-${i}`;
 
             return (
               <div
@@ -82,6 +82,9 @@ export default function FAQ() {
               >
                 {/* Question */}
                 <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="w-full flex items-center justify-between px-6 py-4 text-left"
                 >
@@ -100,29 +103,36 @@ export default function FAQ() {
                   </motion.div>
                 </button>
 
-                {/* Answer */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{
-                        height: {
-                          duration: 0.35,
-                          ease: [0.4, 0, 0.2, 1],
-                        },
-                        opacity: {
-                          duration: 0.25,
-                        },
-                      }}
-                    >
-                      <div className="px-6 pb-5 text-sm leading-6 text-muted-foreground">
-                        {faq.a}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={answerId}
+                  role="region"
+                  aria-label={faq.q}
+                  aria-hidden={!isOpen}
+                  inert={!isOpen}
+                >
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                          height: {
+                            duration: 0.35,
+                            ease: [0.4, 0, 0.2, 1],
+                          },
+                          opacity: {
+                            duration: 0.25,
+                          },
+                        }}
+                      >
+                        <div className="px-6 pb-5 text-sm leading-6 text-muted-foreground">
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               </div>
             );
           })}
