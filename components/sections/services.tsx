@@ -160,6 +160,7 @@ export default function Services({ featuredOnly = false }: ServicesProps) {
 
                 <Link
                   href={`/services/${service.slug}`}
+                  aria-label={`View the ${service.title} service page`}
                   className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
                 >
                   View Service Page
