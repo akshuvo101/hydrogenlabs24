@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Portfolio from "@/components/sections/portfolio";
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioPage() {
-  return <Portfolio />;
+  return (
+    <main className="pt-20">
+      <Portfolio />
+    </main>
+  );
 }
